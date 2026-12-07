@@ -1,0 +1,14 @@
+import random
+# Ustvarimo začetni seznam pesmi (enako kot "izbriši vse" + "dodaj" v Scratchu)
+TopPesmi = ["Soba 102", "Bela snežinka", "Ti si moj sonček"]
+
+# Vprašamo uporabnika za njegovo pesem in jo dodamo na seznam
+odgovor = input("Vpiši svojo najljubšo pesem: ")
+TopPesmi.append(odgovor)
+
+# Izpišemo skupno število pesmi na seznamu
+print("Na seznamu je pesem:", len(TopPesmi))
+
+# Naključno izberemo in izpišemo eno pesem s seznama
+predlog = random.choice(TopPesmi)
+print("Današnji predlog:", predlog)
