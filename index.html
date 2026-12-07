@@ -1,14 +1,28 @@
-import random
-# Ustvarimo začetni seznam pesmi (enako kot "izbriši vse" + "dodaj" v Scratchu)
-TopPesmi = ["Soba 102", "Bela snežinka", "Ti si moj sonček"]
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <title>Izbor pesmi</title>
+</head>
+<body>
+  <h1>Izbor pesmi</h1>
+  <p id="stevilo"></p>
+  <p id="predlog"></p>
 
-# Vprašamo uporabnika za njegovo pesem in jo dodamo na seznam
-odgovor = input("Vpiši svojo najljubšo pesem: ")
-TopPesmi.append(odgovor)
+  <script>
+    const topPesmi = ["Soba 102", "Bela snežinka", "Ti si moj sonček"];
 
-# Izpišemo skupno število pesmi na seznamu
-print("Na seznamu je pesem:", len(TopPesmi))
+    const odgovor = prompt("Vpiši svojo najljubšo pesem:");
+    if (odgovor) {
+      topPesmi.push(odgovor);
+    }
 
-# Naključno izberemo in izpišemo eno pesem s seznama
-predlog = random.choice(TopPesmi)
-print("Današnji predlog:", predlog)
+    document.getElementById("stevilo").textContent =
+      "Na seznamu je pesem: " + topPesmi.length;
+
+    const nakljucniIndeks = Math.floor(Math.random() * topPesmi.length);
+    document.getElementById("predlog").textContent =
+      "Današnji predlog: " + topPesmi[nakljucniIndeks];
+  </script>
+</body>
+</html>
